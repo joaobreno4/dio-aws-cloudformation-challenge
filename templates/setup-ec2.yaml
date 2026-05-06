@@ -2,7 +2,8 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: 'Infraestrutura automatizada - Desafio DIO'
 
 Resources:
-  # 1. Definindo o Firewall (Security Group)
+  # 1. Grupo de Segurança (Firewall)
+  # Permite tráfego HTTP (porta 80) e SSH (porta 22) de qualquer lugar.
   WebServerSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
@@ -17,14 +18,19 @@ Resources:
           ToPort: 22
           CidrIp: 0.0.0.0/0
 
-  # 2. Criando a Instância EC2
+  # 2. Instância EC2
+  # Configurada com o tipo t2.micro (Free Tier) e a AMI validada para sua conta.
   MyInstance:
     Type: AWS::EC2::Instance
     Properties:
       InstanceType: t2.micro
-      ImageId: ami-0c02fb55956c7d316 # Amazon Linux 2 (Região us-east-1)
+      ImageId: ami-0eb38b817b93460ac # Amazon Linux 2023 validado (us-east-1)
       SecurityGroups:
         - !Ref WebServerSecurityGroup
       Tags:
         - Key: Name
           Value: Servidor-DIO-CloudFormation
+        - Key: Project
+          Value: BetterThanSympla
+        - Key: Environment
+          Value: Estudo-Infra

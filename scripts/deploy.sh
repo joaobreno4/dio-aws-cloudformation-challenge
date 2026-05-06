@@ -1,8 +1,8 @@
 #!/bin/bash
 
 STACK_NAME="stack-dio-infra"
-# Note que voltamos um nível (..) para achar a pasta templates
-TEMPLATE_FILE="../templates/setup-ec2.yaml"
+# Removido o .. porque vamos rodar o script da raiz do projeto
+TEMPLATE_FILE="templates/setup-ec2.yaml"
 REGION="us-east-1"
 
 echo "Iniciando validacao do template..."
